@@ -1,0 +1,401 @@
+---
+import Base from '../layouts/Base.astro'
+
+const title = 'Israel Méndez Vázquez — Reconversión Chef → Data Analytics'
+const description =
+  '27 años de cocina profesional en hostelería, ahora en transición activa a Data Analytics y SaaS Operations. Formación en curso: Google Data Analytics, IBM Data Analyst, Universidad Isabel I, British Council, Beca Santander Coursera.'
+
+// Completed certifications (ordered by recency)
+const completed = [
+  { title: 'Google AI Essentials', issuer: 'Google · Coursera', detail: '5 cursos · completado' },
+  { title: 'Google Prompting Essentials', issuer: 'Google · Coursera', detail: '4 cursos · completado' },
+  { title: 'Generative AI: Prompt Engineering Basics', issuer: 'IBM · Coursera', detail: 'completado' },
+  { title: 'Domina la IA con Gemini', issuer: 'Google · Santander Open Academy', detail: 'completado' },
+  { title: 'Data Usability for Organizations', issuer: 'IBM SkillsBuild', detail: 'mar 2026' },
+  { title: 'Data Classification', issuer: 'IBM SkillsBuild', detail: 'mar 2026' },
+]
+
+// Formation in progress
+const inProgress = [
+  {
+    title: 'Google Data Analytics Professional Certificate',
+    issuer: 'Google · Coursera',
+    progress: 44,
+    detail: '4 / 9 cursos',
+    meta: 'Meta: mayo 2026',
+  },
+  {
+    title: 'IBM Data Analyst',
+    issuer: 'IBM SkillsBuild',
+    progress: 50,
+    detail: '~50 % · microcredenciales',
+    meta: 'Cierre: abril 2026',
+  },
+  {
+    title: 'Programa en IA Aplicada (6 ECTS)',
+    issuer: 'Universidad Isabel I · Big School',
+    progress: 85,
+    detail: 'Examen final pendiente',
+    meta: 'Título propio',
+  },
+]
+
+// Starting soon (shows active pipeline)
+const starting = [
+  {
+    title: 'British Council English 2026',
+    issuer: 'Beca Santander · British Council',
+    detail: 'Aceptada 2 abr 2026 · 8 semanas',
+    meta: 'Inicio: ~4 mayo 2026',
+  },
+  {
+    title: 'Skills for Work Full Access',
+    issuer: 'Beca Santander · Coursera',
+    detail: 'Confirmada 19 abr 2026',
+    meta: 'Acceso: 28 abril 2026',
+  },
+]
+
+// Projects (practical portfolio, no pricing shown)
+const projects = [
+  {
+    name: 'ReseaBot',
+    role: 'Laboratorio SaaS B2B',
+    stack: ['Next.js 16', 'Supabase', 'Anthropic Claude', 'Stripe', 'Twilio WhatsApp', 'RGPD / LSSI'],
+    description:
+      'Plataforma para gestión automatizada de reseñas de Google Business Profile con aprobación humana vía WhatsApp. Pipeline completo con clasificación de reseñas por IA, memoria de voz vía embeddings (pgvector) y cumplimiento RGPD Art. 22.',
+    status: 'Pre-lanzamiento · demo privada bajo petición',
+  },
+  {
+    name: 'ChefOS v3',
+    role: 'Arquitectura DDD aplicada',
+    stack: ['Next.js 16', 'React 19', 'TypeScript strict', 'Supabase RLS', 'Zod', 'TanStack Query', 'Vitest + Playwright'],
+    description:
+      'Reescritura en Domain-Driven Design de un SaaS de gestión para cocina profesional. 17 módulos aislados con fronteras ESLint, multi-tenant con Row Level Security, rate limiting serverless y auditorías de seguridad externas cerradas.',
+    status: 'En desarrollo activo · arquitectura modular',
+  },
+  {
+    name: 'ProspectOS',
+    role: 'Motor de prospección B2B',
+    stack: ['React', 'Vite', 'Supabase', 'Resend', 'Cloudflare Workers', 'Cold email deliverability'],
+    description:
+      'Sistema de búsqueda geográfica de leads comerciales con scoring por señal de dolor, envío de email frío cumpliendo LSSI 21.2 e interés legítimo B2B documentado, y seguimiento de métricas de entregabilidad.',
+    status: 'Funcional · iteración continua',
+  },
+]
+
+const goals = [
+  {
+    num: '01',
+    title: 'Data / Operations Analyst',
+    body: 'Analista de datos u operaciones en SaaS B2B para hostelería, turismo o retail. Combinando formación técnica con domain expertise hotelero.',
+  },
+  {
+    num: '02',
+    title: 'Implementation Consultant · Customer Success',
+    body: 'Consultor de implantación o Customer Success en plataformas HoReCa. Puente entre producto y cliente final que entiende ambos lenguajes.',
+  },
+  {
+    num: '03',
+    title: 'Junior PMO · Project Coordinator',
+    body: 'Coordinación de proyectos técnicos en empresa tech o scaleup con productos para restauración, hotelería o retail.',
+  },
+  {
+    num: '04',
+    title: 'Transformación digital hostelera',
+    body: 'Consultoría freelance de transformación digital para grupos hosteleros: SaaS, automatización, datos operativos.',
+  },
+]
+---
+
+<Base title={title} description={description}>
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-meta">
+          <span class="tag tag-accent">A Coruña · Galicia</span>
+          <span class="tag tag-success">Disponible</span>
+          <span class="tag">En formación activa</span>
+        </div>
+
+        <h1>
+          Israel Méndez Vázquez
+          <br />
+          <span class="muted">Reconversión Chef → Data Analytics</span>
+        </h1>
+
+        <p class="hero-tagline">
+          27 años resolviendo problemas en cocinas profesionales.
+          Ahora los resuelvo con datos y software.
+        </p>
+
+        <p class="hero-lead">
+          Head Chef con 27 años en hostelería (último puesto, Hotel Eurostars, hasta marzo 2026).
+          En transición activa a perfil híbrido de <strong style="color: var(--text)">
+          Data Analyst y SaaS Operations</strong> enfocado en productos tecnológicos para
+          hostelería, turismo y retail — el sector que conozco desde dentro.
+        </p>
+      </div>
+    </section>
+
+    <hr />
+
+    <section id="formacion">
+      <div class="container">
+        <div class="section-header">
+          <h2>Formación activa</h2>
+          <small>5 frentes simultáneos</small>
+        </div>
+
+        <div class="formation-group">
+          <h3>En curso</h3>
+          <div class="cert-grid">
+            {inProgress.map(c => (
+              <div class="cert">
+                <p class="cert-title">{c.title}</p>
+                <p class="cert-issuer">{c.issuer}</p>
+                <p class="muted" style="font-size: 0.85rem; margin: 0;">{c.detail}</p>
+                <div class="progress"><span style={`width: ${c.progress}%`}></span></div>
+                <div class="cert-meta">
+                  <span>{c.progress} %</span>
+                  <span>{c.meta}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="formation-group">
+          <h3>Empezando en semanas</h3>
+          <div class="cert-grid">
+            {starting.map(c => (
+              <div class="cert">
+                <p class="cert-title">{c.title}</p>
+                <p class="cert-issuer">{c.issuer}</p>
+                <p class="muted" style="font-size: 0.85rem; margin: 0 0 0.5rem;">{c.detail}</p>
+                <div class="cert-meta">
+                  <span class="tag tag-accent">{c.meta}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="formation-group">
+          <h3>Completadas</h3>
+          <div class="cert-grid">
+            {completed.map(c => (
+              <div class="cert">
+                <p class="cert-title">{c.title}</p>
+                <p class="cert-issuer">{c.issuer}</p>
+                <p class="muted" style="font-size: 0.82rem; margin: 0;">{c.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr />
+
+    <section id="trayectoria">
+      <div class="container">
+        <div class="section-header">
+          <h2>Trayectoria</h2>
+          <small>27 años</small>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <p class="timeline-date">2026 · actualidad</p>
+            <h3>Reconversión profesional a Data Analytics y SaaS Operations</h3>
+            <p class="muted" style="margin-top: 0.35rem;">
+              Formación en curso + portfolio técnico aplicado.
+              Construcción de proyectos SaaS reales para consolidar stack
+              (Next.js, Supabase, SQL, Python, análisis de datos).
+            </p>
+          </div>
+
+          <div class="timeline-item">
+            <p class="timeline-date">hasta mar 2026</p>
+            <h3>Head Chef · Hotel Eurostars</h3>
+            <p class="muted" style="margin-top: 0.35rem;">
+              Jefe de cocina en hotel de cadena internacional. Gestión de equipo,
+              escandallos, food cost, operativa diaria, relación con dirección de A&amp;B.
+              Contacto con sistemas PMS, revenue management y métricas hoteleras (RevPAR, ADR, ocupación).
+            </p>
+          </div>
+
+          <div class="timeline-item">
+            <p class="timeline-date">1999 · 2026</p>
+            <h3>27 años de cocina profesional</h3>
+            <p class="muted" style="margin-top: 0.35rem;">
+              Trayectoria en restauración independiente y hostelería de cadena.
+              Gestión operativa, control de costes, proveedores, equipos. Domain expertise
+              sólida sobre el sector que me posiciona con ventaja única entre perfiles
+              analíticos junior.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr />
+
+    <section id="proyectos">
+      <div class="container">
+        <div class="section-header">
+          <h2>Portfolio técnico aplicado</h2>
+          <small>proyectos de laboratorio</small>
+        </div>
+
+        <p class="muted" style="max-width: 65ch; margin-bottom: 2rem;">
+          Proyectos construidos como práctica aplicada del máster y las certificaciones
+          en curso. Me permiten consolidar stack moderno resolviendo problemas reales
+          del sector que conozco. No son productos comerciales activos.
+        </p>
+
+        <div class="project-list">
+          {projects.map(p => (
+            <article class="project">
+              <div class="project-head">
+                <h3>{p.name}</h3>
+                <span class="project-role">{p.role}</span>
+              </div>
+              <p class="muted">{p.description}</p>
+              <div class="project-stack">
+                {p.stack.map(s => <span class="tag">{s}</span>)}
+              </div>
+              <p class="dim mono" style="font-size: 0.78rem; margin-top: 0.25rem;">
+                {p.status}
+              </p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <hr />
+
+    <section id="stack">
+      <div class="container">
+        <div class="section-header">
+          <h2>Stack técnico</h2>
+          <small>herramientas en uso</small>
+        </div>
+
+        <div class="stack-grid">
+          <div class="stack-group">
+            <h3>Lenguajes</h3>
+            <ul>
+              <li>TypeScript / JavaScript</li>
+              <li>Python</li>
+              <li>SQL · PL/pgSQL</li>
+              <li>HTML · CSS</li>
+            </ul>
+          </div>
+          <div class="stack-group">
+            <h3>Frameworks</h3>
+            <ul>
+              <li>Next.js 16 · React 19</li>
+              <li>Astro</li>
+              <li>Node.js · Express</li>
+              <li>React Native · Expo</li>
+            </ul>
+          </div>
+          <div class="stack-group">
+            <h3>Datos</h3>
+            <ul>
+              <li>PostgreSQL · Supabase</li>
+              <li>Firebase · Firestore</li>
+              <li>BigQuery</li>
+              <li>pgvector · embeddings</li>
+            </ul>
+          </div>
+          <div class="stack-group">
+            <h3>Analítica</h3>
+            <ul>
+              <li>Google Sheets avanzado</li>
+              <li>Tableau (formación)</li>
+              <li>R (formación)</li>
+              <li>ROCCC · data bias</li>
+            </ul>
+          </div>
+          <div class="stack-group">
+            <h3>IA</h3>
+            <ul>
+              <li>Anthropic Claude</li>
+              <li>OpenAI</li>
+              <li>Google Gemini</li>
+              <li>Prompt engineering</li>
+            </ul>
+          </div>
+          <div class="stack-group">
+            <h3>Infra</h3>
+            <ul>
+              <li>Vercel · Railway</li>
+              <li>Google Cloud · AWS</li>
+              <li>Git · GitHub Actions</li>
+              <li>Stripe · Resend · Twilio</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr />
+
+    <section id="objetivo">
+      <div class="container">
+        <div class="section-header">
+          <h2>Objetivo profesional</h2>
+          <small>dónde quiero aterrizar</small>
+        </div>
+
+        <div class="goal-list">
+          {goals.map(g => (
+            <article class="goal">
+              <p class="goal-num">{g.num}</p>
+              <h3>{g.title}</h3>
+              <p class="muted">{g.body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <hr />
+
+    <section id="contacto">
+      <div class="container">
+        <div class="section-header">
+          <h2>Contacto</h2>
+          <small>abierto a oportunidades</small>
+        </div>
+
+        <p class="muted" style="max-width: 60ch; margin-bottom: 2rem;">
+          Disponible para entrevistas, colaboraciones, proyectos freelance y procesos de
+          selección en A Coruña o remoto. Respondo en menos de 24 h.
+        </p>
+
+        <div class="contact-grid">
+          <a href="mailto:raisada1001@gmail.com">raisada1001@gmail.com</a>
+          <a
+            href="https://www.linkedin.com/in/israel-m%C3%A9ndez-v%C3%A1zquez-7691493bb/"
+            target="_blank"
+            rel="noopener"
+            >LinkedIn ↗</a
+          >
+          <a href="https://github.com/rai1001" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>© {new Date().getFullYear()} · Israel Méndez Vázquez · A Coruña</span>
+      <span>Hecho con Astro · sin tracking ni cookies</span>
+    </div>
+  </footer>
+</Base>

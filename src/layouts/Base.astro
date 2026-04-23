@@ -1,0 +1,80 @@
+---
+import '../styles/global.css'
+
+interface Props {
+  title: string
+  description: string
+}
+
+const { title, description } = Astro.props
+const canonicalURL = new URL(Astro.url.pathname, Astro.site)
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Israel Méndez Vázquez" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="es_ES" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured data -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: 'Israel Méndez Vázquez',
+      alternateName: 'Israel Méndez',
+      jobTitle: 'Data Analyst in training · SaaS Operations',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'A Coruña',
+        addressRegion: 'Galicia',
+        addressCountry: 'ES',
+      },
+      email: 'raisada1001@gmail.com',
+      url: canonicalURL.toString(),
+      sameAs: [
+        'https://www.linkedin.com/in/israel-m%C3%A9ndez-v%C3%A1zquez-7691493bb/',
+        'https://github.com/rai1001',
+      ],
+      knowsAbout: [
+        'Data Analytics',
+        'SaaS Operations',
+        'Hospitality Management',
+        'SQL',
+        'Next.js',
+        'Supabase',
+      ],
+    })} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

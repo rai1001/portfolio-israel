@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://israel-mendez.vercel.app/sitemap-index.xml
